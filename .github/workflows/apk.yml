@@ -34,4 +34,3 @@ jobs:
         with:
           name: znd-yks-kocum-apk
           path: znd-yks-kocum.apk
-
