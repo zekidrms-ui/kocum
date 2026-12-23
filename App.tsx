@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Alert, BackHandler, Image, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
+import Deneme from './Deneme';
 
-type Screen = 'splash' | 'menu' | 'login' | 'coach' | 'student';
+type Screen = 'splash' | 'menu' | 'login' | 'coach' | 'student' | 'exam';
 type Role = 'Yönetici' | 'Eğitim koçu' | 'Öğrenci' | 'Veli';
 const NAVY = '#0f2a5c', GOLD = '#ffc42e', BLUE = '#1668c7', RED = '#c92a2a';
 const ROLES: [Role, string, string][] = [
@@ -95,9 +96,10 @@ export default function App() {
               ))}
             </View>
             <Card title="Konu ilerlemesi (örnek)" rows={[['Matematik', '%62'], ['Türkçe', '%75'], ['Fen bilimleri', '%40']]} />
-            <Card title="Deneme ve hedef (örnek)" rows={[['Son TYT neti', '72,5'], ['Hedef net', '90']]} />
+            <Pressable style={s.button} onPress={() => setScreen('exam')}><Text style={s.bold}>Deneme girişi ve analizi</Text></Pressable>
           </>
         )}
+        {screen === 'exam' && <Deneme />}
         {screen !== 'menu' && (
           <Pressable style={s.back} onPress={() => setScreen('menu')}><Text style={s.bold}>Ana menüye dön</Text></Pressable>
         )}
