@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Alert, BackHandler, Image, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import Deneme from './Deneme';
+import Program from './Program';
 
-type Screen = 'splash' | 'menu' | 'login' | 'coach' | 'student' | 'exam';
+type Screen = 'splash' | 'menu' | 'login' | 'coach' | 'student' | 'exam' | 'plan';
 type Role = 'Yönetici' | 'Eğitim koçu' | 'Öğrenci' | 'Veli';
 const NAVY = '#0f2a5c', GOLD = '#ffc42e', BLUE = '#1668c7', RED = '#c92a2a';
 const ROLES: [Role, string, string][] = [
@@ -15,7 +16,6 @@ const ROLES: [Role, string, string][] = [
 export default function App() {
   const [screen, setScreen] = useState<Screen>('splash');
   const [role, setRole] = useState<Role>('Öğrenci');
-  const [done, setDone] = useState([true, false, false]);
 
   useEffect(() => {
     const t = setTimeout(() => setScreen('menu'), 1500);
@@ -86,20 +86,13 @@ export default function App() {
         )}
         {screen === 'student' && (
           <>
-            <View style={s.card}>
-              <Text style={s.h2}>Bugünkü program</Text>
-              {['Matematik: Problemler', 'Türkçe: Paragraf', 'Fizik: Hareket'].map((task, i) => (
-                <Pressable key={task} style={s.row} accessibilityRole="checkbox" accessibilityState={{ checked: done[i] }}
-                  onPress={() => setDone(done.map((d, j) => (j === i ? !d : d)))}>
-                  <Text style={s.text}>{done[i] ? '☑' : '☐'}  {task}</Text>
-                </Pressable>
-              ))}
-            </View>
+            <Pressable style={s.button} onPress={() => setScreen('plan')}><Text style={s.bold}>Çalışma programım</Text></Pressable>
             <Card title="Konu ilerlemesi (örnek)" rows={[['Matematik', '%62'], ['Türkçe', '%75'], ['Fen bilimleri', '%40']]} />
             <Pressable style={s.button} onPress={() => setScreen('exam')}><Text style={s.bold}>Deneme girişi ve analizi</Text></Pressable>
           </>
         )}
         {screen === 'exam' && <Deneme />}
+        {screen === 'plan' && <Program />}
         {screen !== 'menu' && (
           <Pressable style={s.back} onPress={() => setScreen('menu')}><Text style={s.bold}>Ana menüye dön</Text></Pressable>
         )}
