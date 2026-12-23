@@ -19,7 +19,7 @@ jobs:
         run: npx --yes create-expo-app@latest ../app --template blank-typescript@sdk-58
       - name: Dosyaları yerleştir
         run: |
-          cp App.tsx Deneme.tsx icon.png logo.png ../app/
+          cp *.tsx icon.png logo.png ../app/
           cd ../app
           npx expo install @react-native-async-storage/async-storage
           node -e "const f=require('fs');const j=JSON.parse(f.readFileSync('app.json'));Object.assign(j.expo,{name:'ZND YKS Koçum',icon:'./icon.png'});j.expo.android={package:'com.znd.ykskocum'};f.writeFileSync('app.json',JSON.stringify(j,null,2))"
