@@ -1,0 +1,36 @@
+name: APK derle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Expo projesi oluştur
+        run: npx --yes create-expo-app@latest ../app --template blank-typescript@sdk-58
+      - name: Dosyaları yerleştir
+        run: |
+          cp App.tsx icon.png logo.png ../app/
+          cd ../app
+          node -e "const f=require('fs');const j=JSON.parse(f.readFileSync('app.json'));Object.assign(j.expo,{name:'ZND YKS Koçum',icon:'./icon.png'});j.expo.android={package:'com.znd.ykskocum'};f.writeFileSync('app.json',JSON.stringify(j,null,2))"
+      - name: APK derle
+        run: |
+          cd ../app
+          npx expo prebuild --platform android
+          cd android
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/znd-yks-kocum.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: znd-yks-kocum-apk
+          path: znd-yks-kocum.apk
+
